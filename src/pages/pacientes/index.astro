@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getTable } from '../../lib/nocodb';
+
+const PATIENTS_TABLE_ID = 'mcdx9oo8gjvzqj5';
+
+const { list } = await getTable(PATIENTS_TABLE_ID);
+---
+
+
+
+<Layout>
+    
+  <div class="overflow-x-auto mt-4">
+  <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
+    <thead class="bg-gray-100">
+      <tr class="text-left text-sm font-semibold text-gray-700">
+        <th class="px-4 py-2 border">ID</th>
+        <th class="px-4 py-2 border">Nombre</th>
+        <th class="px-4 py-2 border">Apellido</th>
+        <th class="px-4 py-2 border">WhatsApp</th>
+        <th class="px-4 py-2 border">Email</th>
+        <th class="px-4 py-2 border">Años</th>
+        <th class="px-4 py-2 border">Notas</th>
+        <th class="px-4 py-2 border">Creado</th>
+        <th class="px-4 py-2 border">Actualizado</th>
+      </tr>
+    </thead>
+
+    <tbody class="divide-y text-sm">
+      {list.map(p => (
+        <tr key={p.Id} class="hover:bg-gray-50">
+          <td class="px-4 py-2 border">{p.Id}</td>
+          <td class="px-4 py-2 border font-medium">
+            {p.Nombre}
+          </td>
+          <td class="px-4 py-2 border">
+            {p.Apellido}
+          </td>
+          <td class="px-4 py-2 border">
+            📱 {p.Whatsapp}
+          </td>
+          <td class="px-4 py-2 border">
+            {p.Email}
+          </td>
+          <td class="px-4 py-2 border text-center">
+            {p.Años}
+          </td>
+          <td class="px-4 py-2 border text-gray-600">
+            {p.notas}
+          </td>
+          <td class="px-4 py-2 border text-gray-500">
+            {p.CreatedAt}
+          </td>
+          <td class="px-4 py-2 border text-gray-500">
+            {p.UpdatedAt}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+  
+</Layout>
